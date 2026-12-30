@@ -2,6 +2,7 @@ services:
   - type: web
     name: vibora-fantasy
     runtime: node
+    rootDir: vibora-fantasy
     plan: free
     region: frankfurt
     buildCommand: npm ci --omit=dev
