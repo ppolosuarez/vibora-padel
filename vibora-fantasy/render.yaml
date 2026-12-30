@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: vibora-fantasy
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - { key: NODE_VERSION, value: "22" }
+      - { key: NODE_ENV, value: production }
+      - { key: TRUST_PROXY, value: "1" }
+      - { key: ADMIN_CODE, generateValue: true }
+      - { key: DATABASE_URL, sync: false }
+      - { key: PADEL_API_TOKEN, sync: false }
